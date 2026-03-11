@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biruk Gym - Transform Your Body</title>
+    <style>
+        /* --- CSS RESET & VARIABLES --- */
+        :root {
+            --primary-color: #ff4500; /* Energetic Orange */
+            --dark-bg: #111111;
+            --card-bg: #1e1e1e;
+            --text-light: #f4f4f4;
+            --text-gray: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+       .dropdown{
+            position: relative;
+        }
+
+        .dropdown-content{
+            display: none;
+            position: absolute;
+            background-color: #181717;
+            color: #fff;
+            left: 0;
+            border-radius: 4px;
+            padding: 10px; 
+        
+        }
+        .dropdown:hover .dropdown-content{
+            display: block;
+        }
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            transition: 0.3s;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('photo-1534438327276-14e5300c3a48.avif');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e03e00;
+            transform: scale(1.05);
+        }
+
+        /* --- 4 COLUMN CARDS SECTION --- */
+        .services {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            flex: 1 1 250px; /* Grow, shrink, basis */
+            max-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .card-content p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        .testimonials {
+            background-color: #1a1a1a;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--dark-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .client-name {
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: black;
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--text-gray);
+            margin-bottom: 10px;
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Biruk Gym</div>
+        <nav>
+            <ul>
+                <li class="dropdown"><a href="">Home</a> 
+                        <ul class="dropdown-content">
+                            <li><a href="">class</a></li>
+                            <li><a href="">trainer</a></li>
+                            <li><a href="">contact</a></li>
+                        </ul>
+                <li><a href="#">Classes</a></li>
+                <li><a href="#">Trainers</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Unleash Your Potential</h1>
+        <p>Join Biruk Gym today and start your journey towards a stronger, healthier you.</p>
+        <button class="btn">Join Now</button>
+    </section>
+
+    <!-- 4 Column Card Section -->
+    <section class="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="card-container">
+            <!-- Card 1 -->
+            <div class="card">
+                <img src="photo-1581009146145-b5ef050c2e1e.avif" alt="Personal Training">
+                <div class="card-content">
+                    <h3>Personal Training</h3>
+                    <p>Get 1-on-1 guidance from expert trainers to reach your specific fitness goals faster.</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="card">
+                <img src="photo-1571019614242-c5c5dee9f50b.avif" alt="Cardio">
+                <div class="card-content">
+                    <h3>Cardio Zone</h3>
+                    <p>State-of-the-art treadmills, ellipticals, and rowing machines to improve your endurance.</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="card">
+                <img src="images.jpg" alt="Weight Lifting">
+                <div class="card-content">
+                    <h3>Weight Lifting</h3>
+                    <p>Full range of free weights and machines designed to help you build muscle mass.</p>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="card">
+                <img src="photo-1518611012118-696072aa579a.avif" alt="Yoga">
+                <div class="card-content">
+                    <h3>Yoga & Recovery</h3>
+                    <p>Balance your strength with flexibility and mindfulness sessions in our studio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2 class="section-title">Member Stories</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Biruk Gym changed my life. The atmosphere is motivating and the equipment is always top-notch."</p>
+                <p class="client-name">bamu</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"I've been a member for 2 years. The trainers really know how to push you to your limits safely."</p>
+                <p class="client-name">biruk</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Clean facilities, great music, and a friendly community. Highly recommended!"</p>
+                <p class="client-name">josi</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Biruk Gym</h4>
+                <p>Building better bodies since 2010.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#">About Us</a>
+                <a href="#">Membership Plans</a>
+                <a href="#">Schedule</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>123 Fitness Street, Cityville</p>
+                <p>Phone: (555) 123-4567</p>
+                <p>Email: info@birukgym.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 Biruk Gym. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
